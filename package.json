@@ -1,0 +1,31 @@
+{
+    "name": "auto-next-page",
+    "type": "module",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "biome lint src",
+        "format": "biome format --write .",
+        "prepare": "husky"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.5.10",
+        "@crxjs/vite-plugin": "^2.4.0",
+        "@types/chrome": "^0.1.37",
+        "html-validate": "^11.10.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.3.0",
+        "vite": "^8.0.0",
+        "vite-plugin-zip-pack": "^1.2.4"
+    },
+    "lint-staged": {
+        "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,css}": [
+            "biome lint src --no-errors-on-unmatched --error-on-warnings"
+        ],
+        "*": [
+            "biome check --no-errors-on-unmatched --error-on-warnings --files-ignore-unknown=true"
+        ]
+    }
+}
