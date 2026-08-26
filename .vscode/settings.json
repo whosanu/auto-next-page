@@ -25,5 +25,6 @@
     },
     "[jsonc]": {
         "editor.defaultFormatter": "biomejs.biome"
-    }
+    },
+    "cSpell.words": ["pagify"]
 }

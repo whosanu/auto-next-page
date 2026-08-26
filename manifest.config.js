@@ -15,12 +15,23 @@ export default defineManifest({
     },
     content_scripts: [
         {
-            js: ['src/content/main.js'],
-            matches: ['https://*/*'],
+            js: ['src/content/index.js'],
+            matches: ['<all_urls>'],
+            exclude_matches: ['<all_urls>'],
         },
     ],
     background: {
         service_worker: 'src/background/main.js',
     },
-    permissions: ['contentSettings', 'background'],
+    permissions: [
+        'contentSettings',
+        'background',
+        'scripting',
+        'tabs',
+        'activeTab',
+        'userScripts',
+        'webNavigation',
+        'storage',
+    ],
+    host_permissions: ['<all_urls>'],
 })
