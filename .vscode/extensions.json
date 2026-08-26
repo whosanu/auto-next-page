@@ -1,3 +1,7 @@
 {
-    "recommendations": ["biomejs.biome", "html-validate.vscode-html-validate"]
+    "recommendations": [
+        "biomejs.biome",
+        "html-validate.vscode-html-validate",
+        "connorontheweb.alpinejs-tools"
+    ]
 }

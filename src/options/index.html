@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Options | Auto Next Page</title>
+    </head>
+    <body x-data="data">
+        <aside>
+            <nav>
+                <ul>
+                    <template :key="profile.id" x-for="profile in profiles">
+                        <li>
+                            <span x-text="profile.name"></span>
+                        </li>
+                    </template>
+                </ul>
+            </nav>
+        </aside>
+        <script src="./main.js" type="module"></script>
+    </body>
+</html>

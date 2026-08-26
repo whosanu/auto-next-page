@@ -1,0 +1,9 @@
+@import "../assets/css/base.css";
+
+body {
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+}

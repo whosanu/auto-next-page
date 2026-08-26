@@ -3,7 +3,8 @@
     "exclude": ["node_modules", "dist"],
     "compilerOptions": {
         "paths": {
-            "@/*": ["./src/*"]
+            "@/*": ["./src/*"],
+            "@alpinejs/csp": ["./node_modules/@types/alpinejs"]
         }
     }
 }

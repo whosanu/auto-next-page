@@ -23,6 +23,7 @@ export default defineManifest({
     background: {
         service_worker: 'src/background/main.js',
     },
+    options_page: 'src/options/index.html',
     permissions: [
         'contentSettings',
         'background',
