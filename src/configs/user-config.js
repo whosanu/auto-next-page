@@ -23,6 +23,7 @@ export const defaultProfile = {
             })
         `,
     },
+    /** @type {string} */
     css: styles,
     selector: {
         anchor: '',
