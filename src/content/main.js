@@ -1,4 +1,5 @@
 import { userConfig } from '@/configs/user-config'
+import defaultStyles from '../configs/default-styles.css?raw'
 
 console._log('[CRXJS] Hello world from content script!')
 
@@ -15,13 +16,8 @@ if (!_anchor) {
     throw new Error(`Can not find the anchor element with ${profile.selector.anchor}`)
 }
 
-const cssInjected = document.querySelector('#auto-next-page-style-injected')
-if (!cssInjected) {
-    const style = document.createElement('style')
-    style.id = 'auto-next-page-style-injected'
-    style.textContent = profile.css
-    document.head.appendChild(style)
-}
+injectStyles('default', defaultStyles)
+injectStyles('profile', profile.css)
 
 let loading = true
 let observer = new IntersectionObserver(([entry]) => {
@@ -233,5 +229,23 @@ function calculateHeight(height, doc) {
         }
         const h = num || Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight)
         return `${h}px`
+    }
+}
+
+/**
+ * @param {'default' | 'profile'} scope
+ * @param {string} styles
+ */
+function injectStyles(scope, styles) {
+    if (!styles.trim()) {
+        return
+    }
+    const exists = document.head.querySelector(`[data-scope="${scope}"]`)
+    if (!exists) {
+        const style = document.createElement('style')
+        style.setAttribute('data-auto-next-page-css', '')
+        style.setAttribute('data-scope', scope)
+        style.textContent = styles
+        document.head.appendChild(style)
     }
 }

@@ -1,0 +1,43 @@
+auto-next-page {
+    --anp-color-foreground: oklch(20% 0 0);
+    --anp-color-skeleton: oklch(85% 0 0 / 20%);
+}
+
+@media (prefers-color-scheme: dark) {
+    auto-next-page {
+        --anp-color-foreground: oklch(90% 0 0);
+        --anp-color-skeleton: oklch(70% 0 0 / 20%);
+    }
+}
+
+auto-next-page [data-page-number] {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--anp-color-foreground);
+    text-transform: uppercase;
+}
+
+auto-next-page [data-skeleton] {
+    margin-top: 24px;
+    animation: anp-animation-pulse 1.5s infinite;
+
+    .line {
+        height: 20px;
+        background: var(--anp-color-skeleton);
+        border-radius: 4px;
+
+        &:not(:last-child) {
+            margin-bottom: 12px;
+        }
+    }
+
+    .short {
+        width: 40%;
+    }
+}
+
+@keyframes anp-animation-pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
