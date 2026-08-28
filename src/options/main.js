@@ -57,8 +57,8 @@ Alpine.data('data', () => ({
         this.profiles = (await userConfig.profile.get()).map((p) => ({
             ...p,
             matchesHints: `${p.matches.length} matches`,
-            selectorHideSourceString: p.selector.hide.source.join(','),
-            selectorHideTargetString: p.selector.hide.target.join(','),
+            // selectorHideSourceString: p.selector.hide.source.join(','),
+            // selectorHideTargetString: p.selector.hide.target.join(','),
             formatPainter: p.formatPainter.length
                 ? p.formatPainter
                 : [
@@ -216,6 +216,16 @@ Alpine.data('data', () => ({
         if (this.selected && this.isModified) {
             this.whenMatch(({ index }) => {
                 this.selected.matches = this.stringToArray(this.selected.matches)
+                this.selected.selector.hide.source = this.stringToArray(
+                    this.selected.selector.hide.source,
+                )
+                this.selected.selector.hide.target = this.stringToArray(
+                    this.selected.selector.hide.target,
+                )
+                this.selected.formatPainter.forEach((painter) => {
+                    painter.source = this.stringToArray(painter.source)
+                    painter.target = this.stringToArray(painter.target)
+                })
                 this.selected.matchesHints = `${this.selected.matches.length} matches`
                 delete this.selected?.isNew
                 this.profiles[index] = this.selected?.raw
@@ -231,7 +241,7 @@ Alpine.data('data', () => ({
         const profiles = this.profiles
             .filter((p) => !p.isNew)
             .map((p) => {
-                const { matchesHints: _, isNew: ___, ..._pure } = p
+                const { matchesHints: _, isNew: __, ..._pure } = p
                 return _pure?.raw
             })
         return userConfig.profile.set(profiles?.raw).then(() => {

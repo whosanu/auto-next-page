@@ -43,13 +43,13 @@
             <main>
                 <div class="wrapper">
                     <section class="body" x-ref="mainBody">
-                        <div id="name" material-label>
+                        <div material-label>
                             <label>
                                 <span class="placeholder">Name</span>
                                 <input id="name-input" placeholder="" type="text" x-model.trim="selected.name">
                             </label>
                         </div>
-                        <div id="anchor-selector" material-label>
+                        <div material-label>
                             <label>
                                 <span class="placeholder"> Anchor Selector </span>
                                 <input
@@ -70,13 +70,13 @@
                                 <textarea id="matches-input" placeholder="" x-model.trim="selected.matches"></textarea>
                             </label>
                         </div>
-                        <div id="hide-selectors" material-label>
+                        <div material-label>
                             <label>
                                 <span class="placeholder"> Hide Selectors in Source Page </span>
                                 <textarea
                                     id="hide-source-selector-input"
                                     placeholder=""
-                                    x-model.trim="selected.selectorHideSourceString"
+                                    x-model.trim="selected.selector.hide.source"
                                 ></textarea>
                             </label>
                         </div>
@@ -86,11 +86,11 @@
                                 <textarea
                                     id="hide-target-selector-input"
                                     placeholder=""
-                                    x-model.trim="selected.selectorHideTargetString"
+                                    x-model.trim="selected.selector.hide.target"
                                 ></textarea>
                             </label>
                         </div>
-                        <div id="scripts" material-label>
+                        <div material-label>
                             <label>
                                 <span class="placeholder"> Paginate Script </span>
                                 <textarea id="paginate" placeholder="" x-model.trim="selected.js.paginate"></textarea>
