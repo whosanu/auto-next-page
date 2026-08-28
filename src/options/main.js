@@ -48,6 +48,9 @@ Alpine.data('data', () => ({
         {
             title: 'Format Painter',
         },
+        {
+            title: 'CSS Styles',
+        },
     ],
     async init() {
         document.addEventListener('keydown', this._onkKeyboardSave.bind(this), true)

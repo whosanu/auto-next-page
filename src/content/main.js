@@ -172,10 +172,29 @@ function applyFormatPainter(page, painters) {
             continue
         }
 
-        const sources = source.map((s) => document.querySelector(s))
-        const classNames = sources.flatMap((el) => [...el.classList]).filter(Boolean)
+        const sources = source.map((s) => document.querySelector(s)).filter(Boolean)
         for (const el of targets) {
-            el?.classList.add(...classNames)
+            if (!el) continue
+
+            const classNames = sources.flatMap((source) => [...source.classList])
+
+            if (classNames.length) {
+                el.classList.add(...classNames)
+                continue
+            }
+
+            const sourceEl = sources[0]
+            if (!sourceEl) continue
+
+            const styles = getComputedStyle(sourceEl)
+
+            for (const property of styles) {
+                el.style.setProperty(
+                    property,
+                    styles.getPropertyValue(property),
+                    styles.getPropertyPriority(property),
+                )
+            }
         }
     }
 }

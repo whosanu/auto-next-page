@@ -115,72 +115,86 @@
                                 <textarea id="unlisted" placeholder="" x-model.trim="selected.js.unlisted"></textarea>
                             </label>
                         </div>
-                        <template x-for="(painter, index) in selected.formatPainter">
-                            <div class="format-painter" material-label>
-                                <div group>
-                                    <span class="placeholder"> Format Painter </span>
-                                    <label focus>
-                                        <span class="placeholder">Source</span>
-                                        <textarea placeholder="Source" x-model="painter.source"></textarea>
-                                    </label>
-                                    <label focus>
-                                        <span class="placeholder">Target</span>
-                                        <textarea placeholder="Target" x-model="painter.target"></textarea>
-                                    </label>
-                                    <label focus>
-                                        <span class="placeholder">Type</span>
-                                        <input
-                                            list="selector-types"
-                                            placeholder="Type"
-                                            type="text"
-                                            x-model.trim="painter.selectorType"
+                        <div>
+                            <template x-for="(painter, index) in selected.formatPainter">
+                                <div class="format-painter" material-label>
+                                    <div group>
+                                        <span class="placeholder"> Format Painter </span>
+                                        <label focus>
+                                            <span class="placeholder">Source</span>
+                                            <textarea placeholder="Source" x-model="painter.source"></textarea>
+                                        </label>
+                                        <label focus>
+                                            <span class="placeholder">Target</span>
+                                            <textarea placeholder="Target" x-model="painter.target"></textarea>
+                                        </label>
+                                        <label focus>
+                                            <span class="placeholder">Type</span>
+                                            <input
+                                                list="selector-types"
+                                                placeholder="Type"
+                                                type="text"
+                                                x-model.trim="painter.selectorType"
+                                            >
+                                            <datalist id="selector-types">
+                                                <option value="id"></option>
+                                                <option value="class"></option>
+                                            </datalist>
+                                        </label>
+                                        <button
+                                            @click="addFormatPainter"
+                                            circle
+                                            primary
+                                            type="button"
+                                            x-show="index === 0"
                                         >
-                                        <datalist id="selector-types">
-                                            <option value="id"></option>
-                                            <option value="class"></option>
-                                        </datalist>
-                                    </label>
-                                    <button @click="addFormatPainter" circle primary type="button" x-show="index === 0">
-                                        <svg
-                                            height="1em"
-                                            viewBox="0 0 24 24"
-                                            width="1em"
-                                            xmlns="http://www.w3.org/2000/svg"
+                                            <svg
+                                                height="1em"
+                                                viewBox="0 0 24 24"
+                                                width="1em"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <title>Add</title>
+                                                <path d="M0 0h24v24H0z" fill="none" />
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z" fill="currentColor" />
+                                            </svg>
+                                        </button>
+                                        <button
+                                            @click="removeFormatPainter(index)"
+                                            circle
+                                            error
+                                            type="button"
+                                            x-show="index !== 0"
                                         >
-                                            <title>Add</title>
-                                            <path d="M0 0h24v24H0z" fill="none" />
-                                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z" fill="currentColor" />
-                                        </svg>
-                                    </button>
-                                    <button
-                                        @click="removeFormatPainter(index)"
-                                        circle
-                                        error
-                                        type="button"
-                                        x-show="index !== 0"
-                                    >
-                                        <svg
-                                            height="1em"
-                                            viewBox="0 0 24 24"
-                                            width="1em"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
-                                            <title>Minus</title>
-                                            <path d="M0 0h24v24H0z" fill="none" />
-                                            <path d="M19 13H5v-2h14z" fill="currentColor" />
-                                        </svg>
-                                    </button>
+                                            <svg
+                                                height="1em"
+                                                viewBox="0 0 24 24"
+                                                width="1em"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <title>Minus</title>
+                                                <path d="M0 0h24v24H0z" fill="none" />
+                                                <path d="M19 13H5v-2h14z" fill="currentColor" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <template x-if="index === 0">
+                                        <p class="desc">
+                                            Copies the CSS class from the source element and applies it to the specified
+                                            target element. When the Type is set to "class," the default input is
+                                            treated as a class name; when the Type is set to "id," the corresponding
+                                            source element is located, and its class is copied
+                                        </p>
+                                    </template>
                                 </div>
-                                <template x-if="index === 0">
-                                    <p class="desc">
-                                        Copies the CSS class from the source element and applies it to the specified
-                                        target element. When the Type is set to "class," the default input is treated as
-                                        a class name; when the Type is set to "id," the corresponding source element is
-                                        located, and its class is copied
-                                    </p>
-                                </template>
-                            </div>
-                        </template>
+                            </template>
+                        </div>
+                        <div material-label>
+                            <label>
+                                <span class="placeholder">CSS Styles</span>
+                                <textarea id="css-textarea" placeholder="" x-model.trim="selected.css"></textarea>
+                            </label>
+                        </div>
                     </section>
                     <ul class="toc">
                         <template x-for="(item, index) in toc">
