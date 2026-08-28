@@ -26,6 +26,7 @@ let observer = new IntersectionObserver(([entry]) => {
         render()
     }
 })
+let formatPainterGenerated = false
 
 render()
 hideElements(profile.selector.hide.source, document)
@@ -50,6 +51,7 @@ async function render() {
 }
 
 async function _render(currentUrl) {
+    console._log('render')
     const pagination = await paginate(currentUrl)
     console._log(pagination)
     if (!pagination) {
@@ -166,31 +168,26 @@ function applyFormatPainter(page, painters) {
             continue
         }
 
-        const sources = source.map((s) => document.querySelector(s)).filter(Boolean)
-        for (const el of targets) {
-            if (!el) continue
+        if (!formatPainterGenerated) {
+            const sources = source.map((s) => document.querySelector(s)).filter(Boolean)
+            targets.forEach((el, index) => {
+                if (!el) return
 
-            const classNames = sources.flatMap((source) => [...source.classList])
+                const classNames = sources.flatMap((source) => [...source.classList])
+                if (classNames.length) {
+                    el.classList.add(...classNames)
+                    return
+                }
 
-            if (classNames.length) {
-                el.classList.add(...classNames)
-                continue
-            }
+                const sourceEl = sources[0]
+                if (!sourceEl) return
 
-            const sourceEl = sources[0]
-            if (!sourceEl) continue
-
-            const styles = getComputedStyle(sourceEl)
-
-            for (const property of styles) {
-                el.style.setProperty(
-                    property,
-                    styles.getPropertyValue(property),
-                    styles.getPropertyPriority(property),
-                )
-            }
+                const styles = getComputedStyle(sourceEl)
+                generateCSS(target[index], styles)
+            })
         }
     }
+    formatPainterGenerated = true
 }
 
 function cleanup() {
@@ -233,19 +230,43 @@ function calculateHeight(height, doc) {
 }
 
 /**
- * @param {'default' | 'profile'} scope
+ * @param {'default' | 'profile' | 'format-painter'} scope
  * @param {string} styles
+ * @param {'override' | 'append'} [type='override']
+ * @returns {HTMLStyleElement | undefined}
  */
-function injectStyles(scope, styles) {
+function injectStyles(scope, styles, type = 'override') {
     if (!styles.trim()) {
         return
     }
-    const exists = document.head.querySelector(`[data-scope="${scope}"]`)
-    if (!exists) {
-        const style = document.createElement('style')
+    const selector = `[data-scope="${scope}"]`
+    let style = document.head.querySelector(selector)
+    if (!style) {
+        style = document.createElement('style')
         style.setAttribute('data-auto-next-page-css', '')
         style.setAttribute('data-scope', scope)
-        style.textContent = styles
         document.head.appendChild(style)
     }
+    if (type === 'append') {
+        style.append(styles)
+    } else {
+        style.textContent = styles
+    }
+    return style
+}
+
+/**
+ * @param {string} selector
+ * @param {CSSStyleDeclaration} styles
+ */
+function generateCSS(selector, styles) {
+    const declarations = []
+
+    for (const property of styles) {
+        const value = styles.getPropertyValue(property)
+        if (!value) continue
+        const priority = styles.getPropertyPriority(property)
+        declarations.push(`${property}: ${value}${priority ? ' !important' : ''};`)
+    }
+    injectStyles('format-painter', `${selector} { ${declarations.join(' ')} }\n`, 'append')
 }
