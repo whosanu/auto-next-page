@@ -37,6 +37,9 @@ Alpine.data('data', () => ({
             title: 'Hide Selectors Target',
         },
         {
+            title: 'Height',
+        },
+        {
             title: 'Paginate Script',
         },
         {

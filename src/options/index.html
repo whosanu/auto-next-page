@@ -92,6 +92,16 @@
                         </div>
                         <div material-label>
                             <label>
+                                <span class="placeholder">Height</span>
+                                <input placeholder="" type="text" x-model.trim="selected.height">
+                            </label>
+                            <p class="desc">
+                                Page height. Automatically calculated if left blank. If an element selector is used, the
+                                height of that element is used.
+                            </p>
+                        </div>
+                        <div material-label>
+                            <label>
                                 <span class="placeholder"> Paginate Script </span>
                                 <textarea id="paginate" placeholder="" x-model.trim="selected.js.paginate"></textarea>
                             </label>

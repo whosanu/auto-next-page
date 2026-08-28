@@ -128,8 +128,7 @@ function onIframeLoad(e) {
 
     runUnlistedScript(iframe.src)
 
-    const height = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight)
-    iframe.style.height = `${height}px`
+    iframe.style.height = calculateHeight(profile.height, doc)
     iframe.style.visibility = 'visible'
 
     const page = iframe.closest('auto-next-page')
@@ -203,4 +202,18 @@ function hideElements(selectors, doc = document) {
         })
         return height
     }, 0)
+}
+
+function calculateHeight(height, doc) {
+    const value = height.trim()
+    try {
+        const el = doc.querySelector(value)
+        return `${el.clientHeight}px`
+    } catch (_err) {
+        const num = Number(value)
+        if (Number.isNaN(num)) {
+            return value
+        }
+        return `${num}px`
+    }
 }

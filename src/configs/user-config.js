@@ -54,6 +54,11 @@ export const defaultProfile = {
             selectorType: 'id',
         },
     ],
+    /**
+     * Iframe height or Element selector.
+     * @type {string}
+     */
+    height: '',
 }
 
 /**
